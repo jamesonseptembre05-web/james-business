@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: james-business
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: free
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_PATH
+        value: /var/data/james_business.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+    disk:
+      name: james-business-data
+      mountPath: /var/data
+      sizeGB: 1
