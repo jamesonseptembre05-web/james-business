@@ -273,7 +273,7 @@ def contact():
     </div>
     """
     return page("Contact", content)
- @app.route("/admin", methods=["GET", "POST"])
+    @app.route("/admin", methods=["GET", "POST"])
 def admin():
     if request.method == "POST":
         if (request.form.get("username") == ADMIN_USER
