@@ -6,8 +6,8 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "change-this-secret-key")
 
 DB_NAME = os.environ.get("DATABASE_PATH", "james_business.db")
-ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "CHANGE-THIS-ADMIN-PASSWORD")
+ADMIN_USER = os.environ.get("ADMIN_USERNAME", os.environ.get("ADMIN_USER", "admin"))
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
 
 WHATSAPP = "50947827134"
 MONCASH = "4782 71 34"
@@ -273,7 +273,7 @@ def contact():
     </div>
     """
     return page("Contact", content)
-    @app.route("/admin", methods=["GET", "POST"])
+@app.route("/admin", methods=["GET", "POST"])
 def admin():
     if request.method == "POST":
         if (request.form.get("username") == ADMIN_USER
